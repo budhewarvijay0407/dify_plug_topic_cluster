@@ -1,0 +1,52 @@
+version: 0.0.1
+type: plugin
+author: vijaybudhewar
+name: table_analyser
+label:
+  en_US: table_analyser
+  ja_JP: table_analyser
+  zh_Hans: table_analyser
+  pt_BR: table_analyser
+description:
+  en_US: This plugin accepts tabular CSV or Excel files and performs topic clustering on specified text columns using TF-IDF embedding and K-means clustering to identify topic groups in the data
+  ja_JP: This plugin accepts tabular CSV or Excel files and performs topic clustering on specified text columns using TF-IDF embedding and K-means clustering to identify topic groups in the data
+  zh_Hans: This plugin accepts tabular CSV or Excel files and performs topic clustering on specified text columns using TF-IDF embedding and K-means clustering to identify topic groups in the data
+  pt_BR: This plugin accepts tabular CSV or Excel files and performs topic clustering on specified text columns using TF-IDF embedding and K-means clustering to identify topic groups in the data
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    model:
+      enabled: true
+      llm: true
+      text_embedding: true
+      rerank: true
+      tts: false
+      speech2text: false
+      moderation: false
+    endpoint:
+      enabled: true
+    app:
+      enabled: true
+    storage:
+      enabled: true
+      size: 1048576
+plugins:
+  tools:
+    - provider/table_analyser.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 0.0.1
+created_at: 2025-08-13T15:24:07.6011498+05:30
+privacy: PRIVACY.md
+verified: false

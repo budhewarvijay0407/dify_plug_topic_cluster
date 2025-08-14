@@ -1,0 +1,71 @@
+identity:
+  name: "table_analyser"
+  author: "vijaybudhewar"
+  label:
+    en_US: "Topic clustering"
+    zh_Hans: "表格分析器"
+    pt_BR: "Analisador de Tabelas"
+description:
+  human:
+    en_US: "This plugin accepts tabular CSV or Excel files and performs topic clustering on specified text columns using TF-IDF embedding and K-means clustering to identify topic groups in the data"
+    zh_Hans: "此插件接受表格CSV和Excel文件，使用TF-IDF嵌入和K-means聚类对指定的文本列执行主题聚类，识别数据中的主题组"
+    pt_BR: "Este plugin aceita arquivos tabulares CSV e Excel e executa agrupamento de tópicos em colunas de texto especificadas usando embedding TF-IDF e agrupamento K-means para identificar grupos de tópicos nos dados"
+  llm: "This plugin accepts tabular CSV or Excel files and performs topic clustering on specified text columns using TF-IDF embedding and K-means clustering to identify topic groups in the data"
+parameters:
+  - name: file
+    type: file
+    required: true
+    label:
+      en_US: File
+      zh_Hans: 文件
+      pt_BR: Arquivo
+    human_description:
+      en_US: "CSV or Excel file to analyze (supports .csv, .xlsx, .xls formats)"
+      zh_Hans: "要分析的CSV或Excel文件（支持.csv、.xlsx、.xls格式）"
+      pt_BR: "Arquivo CSV ou Excel para analisar (suporta formatos .csv, .xlsx, .xls)"
+    llm_description: "CSV or Excel file to analyze (supports .csv, .xlsx, .xls formats)"
+    form: llm
+  - name: operation
+    type: string
+    required: false
+    default: "topic_clustering"
+    label:
+      en_US: Operation
+      zh_Hans: 操作
+      pt_BR: Operação
+    human_description:
+      en_US: "Type of operation to perform (currently supports 'topic_clustering')"
+      zh_Hans: "要执行的操作类型（目前支持'topic_clustering'）"
+      pt_BR: "Tipo de operação a ser executada (atualmente suporta 'topic_clustering')"
+    llm_description: "Type of operation to perform (currently supports 'topic_clustering')"
+    form: llm
+  - name: clustering_method
+    type: string
+    required: false
+    default: "kmeans"
+    label:
+      en_US: Clustering Method
+      zh_Hans: 聚类方法
+      pt_BR: Método de Agrupamento
+    human_description:
+      en_US: "Clustering method to use (default: 'kmeans', currently only K-means is implemented)"
+      zh_Hans: "使用的聚类方法（默认：'kmeans'，目前仅实现了K-means）"
+      pt_BR: "Método de agrupamento a ser usado (padrão: 'kmeans', atualmente apenas K-means é implementado)"
+    llm_description: "Clustering method to use (default: 'kmeans', currently only K-means is implemented)"
+    form: llm
+  - name: clustering_col
+    type: string
+    required: true
+    label:
+      en_US: Clustering Column
+      zh_Hans: 聚类列
+      pt_BR: Coluna de Agrupamento
+    human_description:
+      en_US: "Column name to perform clustering on (must be a text/string column with at least 10 characters per value)"
+      zh_Hans: "要执行聚类的列名（必须是文本/字符串列，每个值至少10个字符）"
+      pt_BR: "Nome da coluna para executar agrupamento (deve ser uma coluna de texto/string com pelo menos 10 caracteres por valor)"
+    llm_description: "Column name to perform clustering on (must be a text/string column with at least 10 characters per value)"
+    form: llm
+extra:
+  python:
+    source: tools/table_analyser.py
